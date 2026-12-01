@@ -1172,6 +1172,245 @@ def build_u6():
     return doc
 
 
+def build_u7():
+    """第七单元练习（成长故事）：宋体正文；共 4 页。拼音行拆分横排。"""
+    doc = exam_doc()
+    exam_header(doc, "语文·四上·第七单元练习")
+
+    exam_section(doc, "一、看拼音，写词语。")
+    add_inline_pinyin_line(
+        doc,
+        [
+            "放学路上，弟弟因为输了比赛，",
+            ("chuí tóu sàng qì", 4),
+            "地走着，不小心撞到了我的",
+            ("gē bo", 2),
+            "。",
+        ],
+        box_cm=1.15,
+        size=12,
+        after=6,
+    )
+    add_inline_pinyin_line(
+        doc,
+        [
+            "我",
+            ("wú yuán wú gù", 4),
+            "被撞得生疼，却还是",
+            ("tōng qíng dá lǐ", 4),
+            "地安慰他，告诉他下次一定能赢。",
+        ],
+        box_cm=1.15,
+        size=12,
+        after=8,
+    )
+
+    exam_section(doc, "二、按要求选择正确答案，将序号填在括号里。")
+    exam_body(doc, "1. 下列加点字读音全部正确的一项是（　　）。", space_after=2)
+    exam_body(doc, "①掐住（qiā）　角色（jué）　露面（lòu）", size=11, space_after=1)
+    exam_body(doc, "②羡慕（xiàn）　铁钉（dìng）　哄笑（hǒng）", size=11, space_after=1)
+    exam_body(doc, "③溃败（guì）　笨拙（zhuō）　撇嘴（piě）", size=11, space_after=3)
+    exam_body(doc, "2. 下列词语中没有错别字的一项是（　　）。", space_after=2)
+    exam_body(doc, "①故意　助危　文艺　　②提示　可笑　主意　　③排练　红署　芋头", size=11, space_after=3)
+    exam_body(doc, "3. 下列加点字解释有误的一项是（　　）。", space_after=2)
+    exam_body(doc, "①顾名思义（照顾）　　②重整旗鼓（整顿）　　③毫无怨言（一点儿）", size=11, space_after=3)
+    exam_body(doc, "4. 下列说法不正确的一项是（　　）。", space_after=2)
+    exam_body(
+        doc,
+        "①“芹、蒜、薯”这三个字都带有草字头，都和植物有关",
+        size=11,
+        space_after=1,
+    )
+    exam_body(
+        doc,
+        "②“辣”和“椒”都是左右结构的字，“辣”的部首是“束”，“椒”的部首是“木”",
+        size=11,
+        space_after=1,
+    )
+    exam_body(doc, "③“韭”是象形字，共9画", size=11, space_after=4)
+    end_exam_page(doc, "语文·四上·第七单元　第 1 页（共 4 页）")
+
+    exam_section(doc, "三、选词填空。（填序号）")
+    exam_body(
+        doc,
+        "①打头阵　②挑大梁　③占上风　④开绿灯　⑤敲边鼓　⑥破天荒",
+        size=11,
+        space_after=3,
+    )
+    exam_body(doc, "1. 校园话剧节筹备，文艺委员全程______，负责节目编排。", space_after=2)
+    exam_body(doc, "2. 校运会百米赛，我班选手一出发就______，一路领先冲进决赛。", space_after=2)
+    exam_body(
+        doc,
+        "3. 他向来胆小，这次竟______报名主持校园晚会，还完成得很出色。",
+        space_after=6,
+    )
+
+    exam_section(doc, "四、根据原文和所学知识填空。")
+    exam_body(doc, "1. 看道边李树______，______取之，______不动。", space_after=3)
+    exam_body(
+        doc,
+        "2. 学校书法大赛的报名通道即将关闭，老师鼓励同学们：“______，______，大家抓紧时间报名，别错过锻炼的好机会！”",
+        size=11,
+        space_after=3,
+    )
+    exam_body(
+        doc,
+        "3. 同桌总觉得自己的软笔书法不如获奖的同学，闷闷不乐，我安慰他：“______，______，你在硬笔书法上很出色，他却不擅长，每个人都有自己的长处呀！”",
+        size=11,
+        space_after=6,
+    )
+
+    exam_section(doc, "五、阅读诗歌和短文，回答问题。")
+    exam_body(doc, "（一）不要生气", bold=True, space_after=2)
+    exam_body(doc, "王洪珍", size=11, space_after=3)
+    for line in (
+        "如果你看见我一步",
+        "跳下三级台阶，",
+        "千万不要惊呼：“小心！”",
+        "我仿佛化作一缕阳光，",
+        "能在屋顶上踢毽子，",
+        "在树枝上荡秋千，",
+        "轻轻敲响教室的黑板，",
+        "也敢在楼梯上",
+        "自在地翻滚嬉戏！",
+        "",
+        "如果你看见我忽然",
+        "一下子扑倒在地，",
+        "千万不要着急。",
+        "我好像变成一只蝴蝶，",
+        "塑胶跑道、青石小路，",
+        "都是香喷喷的花园，",
+    ):
+        if line:
+            exam_body(doc, line, size=11, space_after=1)
+        else:
+            add_para(doc, "", size=4, space_after=2)
+    end_exam_page(doc, "语文·四上·第七单元　第 2 页（共 4 页）")
+
+    for line in (
+        "绿油油的菜田。",
+        "随风飞舞吧，",
+        "藤萝架下的阳光，",
+        "温柔又明亮！",
+        "",
+        "如果你看见我上课时",
+        "悄悄转起了钢笔，",
+        "千万不要生气。",
+        "春日里，谁不想化作",
+        "一粒蒲公英的种子，",
+        "斜着身子掠过青青草地？",
+        "或是变成一团轻盈柳絮，",
+        "随风轻轻打转，",
+        "去林间寻访蝉的踪迹。",
+    ):
+        if line:
+            exam_body(doc, line, size=11, space_after=1)
+        else:
+            add_para(doc, "", size=4, space_after=2)
+    exam_body(doc, "（选自《儿童文学》，有删改）", size=10, space_after=4)
+
+    exam_body(doc, "1. 照样子，写词语。", space_after=2)
+    exam_body(doc, "踢毽子　　荡秋千　　__________　　__________", space_after=3)
+    exam_body(
+        doc,
+        "2. “我”扑倒在地时，觉得塑胶跑道和青石小路像__________，__________。",
+        size=11,
+        space_after=3,
+    )
+    exam_body(doc, "3. 作者在诗里把自己想象成了哪几种事物？请写出来。", space_after=1)
+    write_lines(doc, 1, size=14, space_after=3)
+    exam_body(
+        doc,
+        "4. 对诗中“千万不要惊呼”“千万不要着急”“千万不要生气”理解最恰当的一项是（　　）。",
+        size=11,
+        space_after=2,
+    )
+    exam_body(doc, "①“我”害怕被大人批评，所以想讨好大人", size=11, space_after=1)
+    exam_body(
+        doc,
+        "②“我”希望大人能理解自己的调皮与想象，包容这份童年的自由与快乐",
+        size=11,
+        space_after=1,
+    )
+    exam_body(doc, "③“我”觉得自己行为很危险，想让大人别担心", size=11, space_after=5)
+
+    exam_body(doc, "（二）槐树的孩子", bold=True, space_before=2, space_after=3)
+    exam_body(
+        doc,
+        "①村口有一棵老槐树。每年春天，妈妈会用竹竿钩下槐花枝，我和妹妹在树下捡槐花、捋花瓣，妈妈把槐花烫熟晒干，做成槐花饭、槐花饼、炸槐花，味道香甜，我们总也吃不够。",
+        first_line=Cm(0.74),
+        size=11,
+        space_after=3,
+    )
+    end_exam_page(doc, "语文·四上·第七单元　第 3 页（共 4 页）")
+
+    exam_body(
+        doc,
+        "②一天，妈妈让我去拿槐花干做饭，我找到装槐花的玻璃罐，还意外发现了被妈妈没收的书。我立刻跑到槐树下，津津有味地读起来。妈妈揪着我的耳朵把我拉回家，笑着骂我是“槐树的孩子”。",
+        first_line=Cm(0.74),
+        size=11,
+        space_after=2,
+    )
+    exam_body(
+        doc,
+        "③我信以为真，晚上认真地问妈妈。妈妈开玩笑说，我是从槐树上掉下来，掉进篮子里的。我又想哭又想笑，从此更依恋老槐树，常常抱着树干，在树下安静地看书。",
+        first_line=Cm(0.74),
+        size=11,
+        space_after=2,
+    )
+    exam_body(
+        doc,
+        "④可小伙伴们知道后，总嘲笑我是“槐树的孩子”，不愿和我玩。我难过地跑回家，哭着说不想做槐树的孩子，只想做妈妈的孩子。",
+        first_line=Cm(0.74),
+        size=11,
+        space_after=2,
+    )
+    exam_body(
+        doc,
+        "⑤妈妈这才告诉我，那是逗我的，我是她亲生的。但妈妈又说，我吃着槐花长大，在槐树下读书成长，也是槐树的孩子。我听了，开心地笑了。",
+        first_line=Cm(0.74),
+        size=11,
+        space_after=2,
+    )
+    exam_body(
+        doc,
+        "⑥春风吹拂，老槐树满树繁花，轻轻摇曳。我和小伙伴们和好如初，一起在树下玩耍。我们都是槐树的孩子，槐花的清香，伴着我们一天天长大。",
+        first_line=Cm(0.74),
+        size=11,
+        space_after=2,
+    )
+    exam_body(doc, "（选自《儿童文学》，有删改）", size=10, space_after=3)
+
+    exam_body(
+        doc,
+        "1. 请从短文中选择一处写批注。先用“　　”画出相关语句，再写下批注。",
+        size=11,
+        space_after=1,
+    )
+    write_lines(doc, 2, size=13, space_after=3)
+    exam_body(doc, "2. 联系上下文，解释文中加点的词语。", space_after=1)
+    exam_body(doc, "信以为真：________________________________", space_after=3)
+    exam_body(doc, "3. 根据短文内容选择正确答案，将序号填在括号内。", space_after=2)
+    exam_body(doc, "（1）妈妈用槐花不能做出的美食是（　　）。", size=11, space_after=1)
+    exam_body(doc, "①槐花饭　　②槐花饼　　③槐花糖水", size=11, space_after=2)
+    exam_body(doc, "（2）“我”在柜子里除了找到槐花干，还找到了（　　）。", size=11, space_after=1)
+    exam_body(doc, "①玩具　　②被没收的书　　③零食", size=11, space_after=3)
+    exam_body(doc, "4. 为什么作者说“我们都是槐树的孩子”？请结合全文回答。", space_after=1)
+    write_lines(doc, 2, size=13, space_after=4)
+
+    exam_section(doc, "六、习作。")
+    exam_body(doc, "题目：那一刻，我真__________", bold=True, space_after=3)
+    exam_body(
+        doc,
+        "请先在横线上填写一个表达心情的词语，把题目补充完整，再围绕这个题目，写一件生活中让你产生这种心情的事情。写清楚事情的经过，写出自己的感受。",
+        size=11,
+        space_after=2,
+    )
+    write_lines(doc, 4, size=14, space_after=4)
+    end_exam_page(doc, "语文·四上·第七单元　第 4 页（共 4 页）", last=True)
+    return doc
+
+
 def save_pair(doc, stem: str):
     PRINT.mkdir(parents=True, exist_ok=True)
     docx_path = PRINT / f"{stem}.docx"
@@ -1205,6 +1444,7 @@ def main():
         "u4": ("u04-full", build_u4),
         "u5": ("u05-full", build_u5),
         "u6": ("u06-full", build_u6),
+        "u7": ("u07-full", build_u7),
     }
     for t in targets:
         stem, fn = builders[t]

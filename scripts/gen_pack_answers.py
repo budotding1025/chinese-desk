@@ -216,6 +216,33 @@ FULL_ANSWERS = {
             "略（写清一处中国世界文化遗产）",
         ],
     },
+    "u7": {
+        "title": "第七单元完整摸底卷 · 参考答案",
+        "lines": [
+            ("h", "一、看拼音写词语"),
+            "垂头丧气；胳膊；无缘无故；通情达理",
+            ("h", "二、选择"),
+            "1.①　2.②　3.①　4.②（辣的部首是辛，不是束）",
+            ("h", "三、选词填空"),
+            "1.②挑大梁　2.③占上风　3.⑥破天荒",
+            ("h", "四、填空"),
+            "1.多子折枝；诸儿竞走；唯戎",
+            "2.机不可失，时不再来",
+            "3.尺有所短，寸有所长",
+            ("h", "五、（一）不要生气"),
+            "1.示例：翻跟头／打雪仗等（动宾式）",
+            "2.香喷喷的花园；绿油油的菜田",
+            "3.阳光、蝴蝶、蒲公英的种子、柳絮",
+            "4.②",
+            ("h", "五、（二）槐树的孩子"),
+            "1.开放题（画句+批注，言之成理即可）",
+            "2.信以为真：把假的／玩笑话当真",
+            "3.（1）③　（2）②",
+            "4.吃槐花长大、在树下读书玩耍，与槐树相伴成长（意思对即可）",
+            ("h", "六、习作"),
+            "略（补全心情词；写清经过与感受）",
+        ],
+    },
 }
 
 
@@ -315,6 +342,7 @@ def main():
         "u4": "u04-full-answers",
         "u5": "u05-full-answers",
         "u6": "u06-full-answers",
+        "u7": "u07-full-answers",
     }
     for uid, meta in FULL_ANSWERS.items():
         doc = build_answer_page(meta["title"], meta["lines"], one_page=True)
@@ -347,6 +375,7 @@ def main():
             "u4": "printables/full/u04-full.pdf",
             "u5": "printables/full/u05-full.pdf",
             "u6": "printables/full/u06-full.pdf",
+            "u7": "printables/full/u07-full.pdf",
         }
     )
     INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
