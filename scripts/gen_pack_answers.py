@@ -243,6 +243,27 @@ FULL_ANSWERS = {
             "略（补全心情词；写清经过与感受）",
         ],
     },
+    "u8": {
+        "title": "第八单元完整摸底卷 · 参考答案",
+        "lines": [
+            ("h", "一、看拼音写词语"),
+            "葡萄；将士；建设；默默；奉献；崛起",
+            ("h", "二、选择"),
+            "1.③　2.②（斥的部首是斤，不是厂）　3.④　4.①",
+            ("h", "三、填空"),
+            "不教胡马度阴山；古来征战几人回",
+            ("h", "四、（一）小米的回忆"),
+            "1.满不在乎：一点儿也不放在心上／不在意",
+            "2.生命力（生长特点）；味道（食用）；营养",
+            "3.（1）×　（2）√　（3）×",
+            ("h", "四、（二）气节高尚的朱自清"),
+            "1.发放“面粉配给证”；维护中国人的尊严和气节；在宣言上签字；叮嘱家人不要要配给的美援面粉",
+            "2.画：“中国自古以来就有‘不受嗟来之食’的美德……”句",
+            "3.开放题（有骨气／爱国／气节高尚等，结合拒美援面粉与临终叮嘱）",
+            ("h", "五、习作"),
+            "略（书信格式；写清心里话）",
+        ],
+    },
 }
 
 
@@ -343,6 +364,7 @@ def main():
         "u5": "u05-full-answers",
         "u6": "u06-full-answers",
         "u7": "u07-full-answers",
+        "u8": "u08-full-answers",
     }
     for uid, meta in FULL_ANSWERS.items():
         doc = build_answer_page(meta["title"], meta["lines"], one_page=True)
@@ -376,6 +398,7 @@ def main():
             "u5": "printables/full/u05-full.pdf",
             "u6": "printables/full/u06-full.pdf",
             "u7": "printables/full/u07-full.pdf",
+            "u8": "printables/full/u08-full.pdf",
         }
     )
     INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
