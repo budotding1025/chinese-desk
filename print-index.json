@@ -271,7 +271,8 @@
     "u4": "printables/full/u04-full.pdf",
     "u5": "printables/full/u05-full.pdf",
     "u6": "printables/full/u06-full.pdf",
-    "u7": "printables/full/u07-full.pdf"
+    "u7": "printables/full/u07-full.pdf",
+    "u8": "printables/full/u08-full.pdf"
   },
   "sprintAnswers": {
     "u1": "printables/sprint-answers/U1-sprint-answers.pdf",
@@ -285,7 +286,8 @@
     "u4": "printables/full-answers/u04-full-answers.pdf",
     "u5": "printables/full-answers/u05-full-answers.pdf",
     "u6": "printables/full-answers/u06-full-answers.pdf",
-    "u7": "printables/full-answers/u07-full-answers.pdf"
+    "u7": "printables/full-answers/u07-full-answers.pdf",
+    "u8": "printables/full-answers/u08-full-answers.pdf"
   },
   "book": "统编版四年级上册（2024）",
   "midterm": {

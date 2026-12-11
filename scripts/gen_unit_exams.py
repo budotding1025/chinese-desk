@@ -1411,6 +1411,207 @@ def build_u7():
     return doc
 
 
+def build_u8():
+    """第八单元练习（家国情怀）：宋体正文；共 4 页。拼音行拆分横排。"""
+    doc = exam_doc()
+    exam_header(doc, "语文·四上·第八单元练习")
+
+    exam_section(doc, "一、看拼音，写词语。")
+    add_inline_pinyin_line(
+        doc,
+        [
+            "从古至今，中华儿女始终不懈奋斗。古代有饮着",
+            ("pú tao", 2),
+            "美酒，醉卧沙场的",
+            ("jiàng shì", 2),
+            "。",
+        ],
+        box_cm=1.15,
+        size=12,
+        after=6,
+    )
+    add_inline_pinyin_line(
+        doc,
+        [
+            "如今，无数革命先辈和",
+            ("jiàn shè", 2),
+            "者们",
+            ("mò mò", 2),
+            "付出，无私",
+            ("fèng xiàn", 2),
+            "，换来了中华民族的",
+            ("jué qǐ", 2),
+            "。",
+        ],
+        box_cm=1.1,
+        size=12,
+        after=8,
+    )
+
+    exam_section(doc, "二、按要求选择正确答案，将序号填在括号里。")
+    exam_body(doc, "1. 下列加点字的读音全都正确的一项是（　　）。", space_after=2)
+    exam_body(doc, "①训斥（chì）　惩处（chéng）　肇事（zhào）　刚正不阿（ā）", size=11, space_after=1)
+    exam_body(doc, "②侮辱（rǔ）　茅屋（máo）　勤劳（qíng）　英勇无畏（wèi）", size=11, space_after=1)
+    exam_body(doc, "③明媚（mèi）　铁索（suǒ）　昔日（xī）　疑惑不解（huò）", size=11, space_after=1)
+    exam_body(doc, "④催促（cuī）　轧死（yà）　土炕（kàng）　秉公执法（bǐn）", size=11, space_after=3)
+    exam_body(doc, "2. 下列选项说法不正确的一项是（　　）。", space_after=2)
+    exam_body(doc, "①“秦”的部首是“禾”", size=11, space_after=1)
+    exam_body(doc, "②“斥”是一个独体字，部首是“厂”", size=11, space_after=1)
+    exam_body(doc, "③“澈”的第六笔是“一”", size=11, space_after=1)
+    exam_body(doc, "④“肃”的第六笔是“丨”", size=11, space_after=3)
+    end_exam_page(doc, "语文·四上·第八单元　第 1 页（共 4 页）")
+
+    exam_body(doc, "3. 下列句子中加点词语使用不恰当的一项是（　　）。", space_after=2)
+    exam_body(doc, "①少年周恩来志存高远，有着博大的胸怀。", size=11, space_after=1)
+    exam_body(doc, "②正是有了无数视死如归的革命战士，才有了今天的美好生活。", size=11, space_after=1)
+    exam_body(doc, "③同学们被岳飞精忠报国的故事感动了。", size=11, space_after=1)
+    exam_body(doc, "④自习课上有同学一直在窃窃私语，被班长大义凛然地制止了。", size=11, space_after=3)
+    exam_body(
+        doc,
+        "4. 下列词语中“效”的意思与“有志者当效此生”中“效”的意思相同的一项是（　　）。",
+        size=11,
+        space_after=2,
+    )
+    exam_body(doc, "①效仿　　②效力　　③效果　　④功效", size=11, space_after=6)
+
+    exam_section(doc, "三、根据所学知识填空。")
+    exam_body(
+        doc,
+        "古往今来，赤心报国是永恒的主题。这个主题体现在王昌龄“但使龙城飞将在，____________________”的期望中，也体现在王翰“醉卧沙场君莫笑，____________________”的气概里。",
+        size=11,
+        space_after=6,
+    )
+
+    exam_section(doc, "四、阅读短文，回答问题。")
+    exam_body(doc, "（一）小米的回忆（节选）", bold=True, space_after=2)
+    exam_body(doc, "曹靖华", size=11, space_after=3)
+    exam_body(
+        doc,
+        "①小米因粒小而色黄，又称黄米，原产于我国，在我国种植已有六七千年的历史，是我国北方的主要粮食作物之一，它的主要产区在黑龙江以南，淮河流域以北各省。",
+        first_line=Cm(0.74),
+        size=11,
+        space_after=2,
+    )
+    exam_body(
+        doc,
+        "②小米的生命力很强，它不像稻谷那样对生长的条件十分挑剔，水、土壤、肥料任何一样跟不上，稻谷都会闹脾气。小米呢，别说水和肥料，对生长的环境也满不在乎。即使在陕北高原上石头与石头之间的那么一小块沙土地，它都当作是“风水宝地”。",
+        first_line=Cm(0.74),
+        size=11,
+        space_after=2,
+    )
+    exam_body(
+        doc,
+        "③小米味美可口，是北方地区人们的细粮，古时候人们通常都舍不得吃，只有家里来了尊贵的客人，才会动它的“大驾”。把它装到砂锅里，慢慢熬，等火候到了，打开砂锅，一股清香充满房间，飘出屋外，连过路的人都会被“引诱”。",
+        first_line=Cm(0.74),
+        size=11,
+        space_after=3,
+    )
+    end_exam_page(doc, "语文·四上·第八单元　第 2 页（共 4 页）")
+
+    exam_body(
+        doc,
+        "④小米不但味美，而且富有营养。它含有的蛋白质比大米、玉米都高；脂肪含量为大米的三倍。此外，还含有多种维生素，以及为人体所不可缺的其他成分。",
+        first_line=Cm(0.74),
+        size=11,
+        space_after=2,
+    )
+    exam_body(
+        doc,
+        "⑤这就是平凡而又珍贵的小米。",
+        first_line=Cm(0.74),
+        size=11,
+        space_after=2,
+    )
+    exam_body(doc, "（有删改）", size=10, space_after=4)
+
+    exam_body(doc, "1. 联系上下文，解释文中加点的词语。", space_after=2)
+    exam_body(doc, "满不在乎：________________________________", space_after=3)
+    exam_body(
+        doc,
+        "2. 短文从小米的产地、__________、__________、__________四个方面介绍了平凡而珍贵的小米。",
+        size=11,
+        space_after=3,
+    )
+    exam_body(doc, "3. 根据短文内容判断，正确的画“√”，错误的画“×”。", space_after=2)
+    exam_body(doc, "（1）小米在古时候被当作细粮，是因为它产量稀少、十分珍贵。（　　）", size=11, space_after=1)
+    exam_body(doc, "（2）小米与稻谷相比，对水、土壤、肥料的要求更低。（　　）", size=11, space_after=1)
+    exam_body(doc, "（3）小米原产于我国，它的主要产区在黑龙江以南的地区。（　　）", size=11, space_after=5)
+
+    exam_body(doc, "（二）气节高尚的朱自清", bold=True, space_before=2, space_after=3)
+    exam_body(
+        doc,
+        "①朱自清是我国著名的爱国文学家，他在清华大学任教期间，正值抗日战争时期。那时候，中国市场萧条，物价飞涨，无数的贫苦百姓因为买不起粮食都饿死了，就连大学的教授都难以维持生计。",
+        first_line=Cm(0.74),
+        size=11,
+        space_after=2,
+    )
+    exam_body(
+        doc,
+        "②国民党反动统治者为了收买知识分子，发了一种“面粉配给证”，可以低价购买美国援助的面粉。",
+        first_line=Cm(0.74),
+        size=11,
+        space_after=2,
+    )
+    exam_body(
+        doc,
+        "③为维护中国人的尊严和气节，一批文人联合起草了一份拒绝接受“面粉配给证”的宣言，很多人都在上面签了字，其中包括朱自清。",
+        first_line=Cm(0.74),
+        size=11,
+        space_after=2,
+    )
+    exam_body(
+        doc,
+        "④其实，那时的朱自清由于长期的困苦生活，胃病复发，卧床不起。当他要在宣言上签字的时候，一个负责起草宣言的人忍不住对他说：“朱先生家老少九口，日子过得特别艰难，如果在声明上签字，经济损失肯定比别的教授大，我们尊重您的意见，绝对不会勉强您。”",
+        first_line=Cm(0.74),
+        size=11,
+        space_after=3,
+    )
+    end_exam_page(doc, "语文·四上·第八单元　第 3 页（共 4 页）")
+
+    exam_body(
+        doc,
+        "⑤朱自清态度坚决地回答道：“中国自古以来就有‘不受嗟来之食’的美德，我宁可饿死，也不会接受施舍的带有侮辱性的美国面粉。”说完，他毫不犹豫地在宣言上写下了“朱自清”三个字。",
+        first_line=Cm(0.74),
+        size=11,
+        space_after=2,
+    )
+    exam_body(
+        doc,
+        "⑥不久，朱自清病情恶化，在弥留之际，他的妻子见丈夫嘴巴一张一合，好像有什么话说，便俯下身去。只听朱自清吃力地、断断续续地说：“有一件事你们一定要记住，我已经在宣言上签字了，今后家里无论如何困难，都不能要配给的美援面粉。”",
+        first_line=Cm(0.74),
+        size=11,
+        space_after=2,
+    )
+    exam_body(doc, "（选自《小学生励志故事》，有改动）", size=10, space_after=4)
+
+    exam_body(doc, "1. 根据短文内容填空，把握文章的主要内容。", space_after=2)
+    exam_body(
+        doc,
+        "在抗日战争时期，市场萧条，物价飞涨。国民党反动统治者通过____________________来收买知识分子。朱自清虽然家境困苦，身患胃病，但他为了____________________，毅然____________________。临终前，他仍不忘____________________。",
+        size=11,
+        space_after=4,
+    )
+    exam_body(
+        doc,
+        "2. 哪句话直接说明了朱自清拒绝接受美国面粉的原因？请用“　　”在文中画出相应的语句。",
+        size=11,
+        space_after=3,
+    )
+    exam_body(doc, "3. 你认为朱自清是一个怎样的人？请结合短文内容说明理由。", space_after=1)
+    write_lines(doc, 2, size=14, space_after=4)
+
+    exam_section(doc, "五、习作。")
+    exam_body(
+        doc,
+        "生活中，你一定有很多心里话想告诉家人、老师或同学吧？请你给他们其中的一个人写一封信。写清楚自己要表达的意思，注意书信的格式。",
+        size=11,
+        space_after=2,
+    )
+    write_lines(doc, 5, size=14, space_after=4)
+    end_exam_page(doc, "语文·四上·第八单元　第 4 页（共 4 页）", last=True)
+    return doc
+
+
 def save_pair(doc, stem: str):
     PRINT.mkdir(parents=True, exist_ok=True)
     docx_path = PRINT / f"{stem}.docx"
@@ -1445,6 +1646,7 @@ def main():
         "u5": ("u05-full", build_u5),
         "u6": ("u06-full", build_u6),
         "u7": ("u07-full", build_u7),
+        "u8": ("u08-full", build_u8),
     }
     for t in targets:
         stem, fn = builders[t]
