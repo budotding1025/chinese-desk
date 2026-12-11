@@ -462,32 +462,39 @@ def _tianzige_png(size_px: int = 280) -> Path:
     """生成可嵌入的田字格 PNG（外框实线 + 十字虚线）。高分辨率，避免打印发糊。"""
     assets = ROOT / "assets"
     assets.mkdir(parents=True, exist_ok=True)
-    path = assets / f"tianzige-{size_px}.png"
-    # 始终按当前样式重画，避免旧淡色缓存
     try:
         from PIL import Image, ImageDraw
     except ImportError as e:
         raise RuntimeError("需要 Pillow 才能生成田字格图片：pip install pillow") from e
 
-    img = Image.new("RGB", (size_px, size_px), "white")
+    # 外圈留白：Word/PDF 常裁切图片边缘，黑框须远离画布边界
+    margin = max(10, size_px // 24)
+    canvas = size_px + margin * 2
+    img = Image.new("RGB", (canvas, canvas), "white")
     d = ImageDraw.Draw(img)
     border = max(4, size_px // 55)
-    pad = border + 1
-    # 外框：纯黑加粗，打印/屏幕都能看清
-    d.rectangle([pad, pad, size_px - pad - 1, size_px - pad - 1], outline=(0, 0, 0), width=border)
-    mid = size_px // 2
+    left = margin + border // 2
+    top = margin + border // 2
+    right = canvas - margin - border // 2 - 1
+    bottom = canvas - margin - border // 2 - 1
+    d.line([(left, top), (right, top)], fill=(0, 0, 0), width=border)
+    d.line([(left, bottom), (right, bottom)], fill=(0, 0, 0), width=border)
+    d.line([(left, top), (left, bottom)], fill=(0, 0, 0), width=border)
+    d.line([(right, top), (right, bottom)], fill=(0, 0, 0), width=border)
+    mid = canvas // 2
     gray = (70, 70, 70)
     cross_w = max(2, size_px // 90)
     step = max(6, size_px // 18)
     dash = max(3, step - 2)
-    y = pad + border
-    while y < size_px - pad - border:
-        d.line([(mid, y), (mid, min(y + dash, size_px - pad - border))], fill=gray, width=cross_w)
+    y = top + border
+    while y < bottom - border:
+        d.line([(mid, y), (mid, min(y + dash, bottom - border))], fill=gray, width=cross_w)
         y += step + 1
-    x = pad + border
-    while x < size_px - pad - border:
-        d.line([(x, mid), (min(x + dash, size_px - pad - border), mid)], fill=gray, width=cross_w)
+    x = left + border
+    while x < right - border:
+        d.line([(x, mid), (min(x + dash, right - border), mid)], fill=gray, width=cross_w)
         x += step + 1
+    path = assets / f"tianzige-{size_px}-v3.png"
     img.save(path, format="PNG", optimize=False)
     return path
 
@@ -505,9 +512,11 @@ def _add_boxes_in_cell(cell, n: int, *, box_cm: float = 1.05):
     host.alignment = WD_TABLE_ALIGNMENT.CENTER
     host.autofit = False
     _clear_table_borders(host)
+    # 格图略窄于单元格，防止 Word 裁掉右边框
+    pic_cm = max(0.85, box_cm - 0.04)
     for i in range(n):
         c = host.cell(0, i)
-        c.width = Cm(box_cm + 0.05)
+        c.width = Cm(box_cm + 0.12)
         _set_cell_border(c, top=None, left=None, bottom=None, right=None)
         c.text = ""
         p = c.paragraphs[0]
@@ -516,7 +525,7 @@ def _add_boxes_in_cell(cell, n: int, *, box_cm: float = 1.05):
         p.paragraph_format.space_after = Pt(0)
         p.paragraph_format.line_spacing = 1.0
         run = p.add_run()
-        run.add_picture(str(png), width=Cm(box_cm))
+        run.add_picture(str(png), width=Cm(pic_cm))
     tr = host.rows[0]._tr
     trPr = tr.get_or_add_trPr()
     trHeight = OxmlElement("w:trHeight")
@@ -574,7 +583,8 @@ def add_inline_pinyin_line(doc, segments, *, size=13, box_cm: float = 1.05, afte
             set_run_font(run, name_cn=EXAM_FONT, size=size, color=EXAM_INK)
         else:
             py, n = spec[1], spec[2]
-            cell.width = Cm(box_cm * n + 0.5)
+            # 多留一点宽，避免末格右边框被父单元格挤掉
+            cell.width = Cm(box_cm * n + 0.75)
             p0.alignment = ALG.CENTER
             p0.paragraph_format.space_after = Pt(2)
             run = p0.add_run(py)
