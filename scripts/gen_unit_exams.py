@@ -1417,10 +1417,18 @@ def build_u8():
     exam_header(doc, "语文·四上·第八单元练习")
 
     exam_section(doc, "一、看拼音，写词语。")
+    # 拆多行横排：一行塞太多格会撑出页边
+    add_inline_pinyin_line(
+        doc,
+        ["从古至今，中华儿女始终不懈奋斗。"],
+        box_cm=1.15,
+        size=12,
+        after=4,
+    )
     add_inline_pinyin_line(
         doc,
         [
-            "从古至今，中华儿女始终不懈奋斗。古代有饮着",
+            "古代有饮着",
             ("pú tao", 2),
             "美酒，醉卧沙场的",
             ("jiàng shì", 2),
@@ -1428,7 +1436,7 @@ def build_u8():
         ],
         box_cm=1.15,
         size=12,
-        after=6,
+        after=4,
     )
     add_inline_pinyin_line(
         doc,
@@ -1437,13 +1445,22 @@ def build_u8():
             ("jiàn shè", 2),
             "者们",
             ("mò mò", 2),
-            "付出，无私",
+            "付出，",
+        ],
+        box_cm=1.15,
+        size=12,
+        after=4,
+    )
+    add_inline_pinyin_line(
+        doc,
+        [
+            "无私",
             ("fèng xiàn", 2),
             "，换来了中华民族的",
             ("jué qǐ", 2),
             "。",
         ],
-        box_cm=1.1,
+        box_cm=1.15,
         size=12,
         after=8,
     )
